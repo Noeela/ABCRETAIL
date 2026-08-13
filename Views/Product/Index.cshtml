@@ -1,0 +1,80 @@
+@model IEnumerable<Product>
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-1">
+    <div>
+        <div class="page-eyebrow">Azure Table Storage</div>
+        <h1 class="page-title">Product Inventory</h1>
+        <p class="page-subtitle mb-0">Product and stock records, with images hosted in Azure Blob Storage.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-abc-primary"><i class="bi bi-plus-circle me-1"></i> New Product</a>
+</div>
+
+<div class="abc-divider"></div>
+
+@if (!Model.Any())
+{
+    <div class="abc-empty">
+        <i class="bi bi-box-seam"></i>
+        <p class="mb-3">No products yet. Add your first product to get started.</p>
+        <a asp-action="Create" class="btn btn-abc-primary">Add Product</a>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table abc-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>
+                        @{
+                            var imageUrls = (Dictionary<string, string>)ViewBag.ImageUrls;
+                            var hasImage = imageUrls.TryGetValue(p.RowKey, out var imgUrl);
+                        }
+                        @if (hasImage)
+                        {
+                            <img src="@imgUrl" class="thumb-sm" alt="@p.Name" />
+                        }
+                        else
+                        {
+                            <div class="thumb-sm d-flex align-items-center justify-content-center bg-light text-muted"><i class="bi bi-image"></i></div>
+                        }
+                    </td>
+                    <td class="fw-semibold">@p.Name</td>
+                    <td>@p.Category</td>
+                    <td>R @p.Price.ToString("N2")</td>
+                    <td>
+                        @if (p.StockQuantity <= 5)
+                        {
+                            <span class="badge badge-status bg-danger-subtle text-danger">@p.StockQuantity left</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-status bg-success-subtle text-success">@p.StockQuantity in stock</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-abc-outline" asp-action="Details" asp-route-partitionKey="@p.PartitionKey" asp-route-rowKey="@p.RowKey"><i class="bi bi-eye"></i></a>
+                        <a class="btn btn-sm btn-abc-outline" asp-action="Edit" asp-route-partitionKey="@p.PartitionKey" asp-route-rowKey="@p.RowKey"><i class="bi bi-pencil"></i></a>
+                        <a class="btn btn-sm btn-abc-danger" asp-action="Delete" asp-route-partitionKey="@p.PartitionKey" asp-route-rowKey="@p.RowKey"><i class="bi bi-trash"></i></a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

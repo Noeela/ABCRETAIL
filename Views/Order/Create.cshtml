@@ -1,0 +1,41 @@
+@model OrderMessage
+@{
+    ViewData["Title"] = "Queue Transaction";
+}
+
+<div class="page-eyebrow">Azure Queue Storage</div>
+<h1 class="page-title">Queue an Order / Inventory Transaction</h1>
+<p class="page-subtitle">Sends a message onto the "order-processing" queue, e.g. uploading an image, processing an order.</p>
+
+<div class="abc-card" style="max-width:640px;">
+    <div class="card-body">
+        <form asp-action="Create" method="post" class="abc-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+            <div class="mb-3">
+                <label asp-for="ProductName">Product Name</label>
+                <input asp-for="ProductName" class="form-control" placeholder="e.g. Cordless Kettle" required />
+            </div>
+            <div class="mb-3">
+                <label asp-for="ImageName">Image / Reference Name</label>
+                <input asp-for="ImageName" class="form-control" placeholder="e.g. imageName.jpg" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Quantity">Quantity</label>
+                <input asp-for="Quantity" type="number" class="form-control" required />
+            </div>
+            <div class="mb-4">
+                <label asp-for="Status">Status</label>
+                <select asp-for="Status" class="form-select">
+                    <option>Processing order</option>
+                    <option>Uploading image</option>
+                    <option>Updating inventory</option>
+                    <option>Awaiting dispatch</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-abc-primary px-4"><i class="bi bi-send me-1"></i> Queue Transaction</button>
+            <a asp-action="Index" class="btn btn-link text-decoration-none">Cancel</a>
+        </form>
+    </div>
+</div>

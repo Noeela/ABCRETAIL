@@ -1,0 +1,36 @@
+@model CustomerProfile
+@{
+    ViewData["Title"] = "New Customer";
+}
+
+<div class="page-eyebrow">Azure Table Storage</div>
+<h1 class="page-title">New Customer Profile</h1>
+<p class="page-subtitle">Details are saved as a row in the CustomerProfiles table.</p>
+
+<div class="abc-card" style="max-width:640px;">
+    <div class="card-body">
+        <form asp-action="Create" method="post" class="abc-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+            <div class="mb-3">
+                <label asp-for="FullName">Full Name</label>
+                <input asp-for="FullName" class="form-control" placeholder="e.g. Thandiwe Mokoena" required />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email">Email</label>
+                <input asp-for="Email" type="email" class="form-control" placeholder="name@example.com" required />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Phone">Phone</label>
+                <input asp-for="Phone" class="form-control" placeholder="e.g. 082 123 4567" />
+            </div>
+            <div class="mb-4">
+                <label asp-for="ShippingAddress">Shipping Address</label>
+                <textarea asp-for="ShippingAddress" class="form-control" rows="3" placeholder="Street, City, Postal Code"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-abc-primary px-4"><i class="bi bi-check2 me-1"></i> Save Customer</button>
+            <a asp-action="Index" class="btn btn-link text-decoration-none">Cancel</a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,60 @@
+@model IEnumerable<FileItem>
+@{
+    ViewData["Title"] = "Log Files";
+}
+
+<div class="page-eyebrow">Azure Files</div>
+<h1 class="page-title">Log File Storage</h1>
+<p class="page-subtitle">Application/log files stored using their file names in the "logs" file share.</p>
+
+<div class="abc-card mb-4" style="max-width:640px;">
+    <div class="card-body">
+        <form asp-action="Upload" method="post" enctype="multipart/form-data" class="abc-form d-flex gap-2 align-items-end flex-wrap">
+            <div class="flex-grow-1">
+                <label for="file">Upload a file</label>
+                <input type="file" name="file" id="file" class="form-control" required />
+            </div>
+            <button type="submit" class="btn btn-abc-primary"><i class="bi bi-cloud-upload me-1"></i> Upload</button>
+        </form>
+    </div>
+</div>
+
+<div class="abc-divider"></div>
+
+@if (!Model.Any())
+{
+    <div class="abc-empty">
+        <i class="bi bi-folder2-open"></i>
+        <p class="mb-0">No files uploaded yet.</p>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table abc-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>File Name</th>
+                    <th>Size</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var f in Model)
+            {
+                <tr>
+                    <td class="fw-semibold"><i class="bi bi-file-earmark-text me-2 text-muted"></i>@f.Name</td>
+                    <td>@((f.SizeBytes / 1024.0).ToString("N1")) KB</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-abc-outline" asp-action="Download" asp-route-name="@f.Name"><i class="bi bi-download"></i></a>
+                        <form asp-action="Delete" method="post" class="d-inline">
+                            <input type="hidden" name="name" value="@f.Name" />
+                            <button type="submit" class="btn btn-sm btn-abc-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

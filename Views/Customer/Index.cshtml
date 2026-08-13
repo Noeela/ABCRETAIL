@@ -1,0 +1,56 @@
+@model IEnumerable<CustomerProfile>
+@{
+    ViewData["Title"] = "Customers";
+}
+
+<div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-1">
+    <div>
+        <div class="page-eyebrow">Azure Table Storage</div>
+        <h1 class="page-title">Customer Profiles</h1>
+        <p class="page-subtitle mb-0">Customer and product-related information stored in Azure Tables.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-abc-primary"><i class="bi bi-person-plus me-1"></i> New Customer</a>
+</div>
+
+<div class="abc-divider"></div>
+
+@if (!Model.Any())
+{
+    <div class="abc-empty">
+        <i class="bi bi-people"></i>
+        <p class="mb-3">No customer profiles yet. Add your first customer to get started.</p>
+        <a asp-action="Create" class="btn btn-abc-primary">Add Customer</a>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table abc-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Shipping Address</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@c.FullName</td>
+                    <td>@c.Email</td>
+                    <td>@c.Phone</td>
+                    <td>@c.ShippingAddress</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-abc-outline" asp-action="Details" asp-route-partitionKey="@c.PartitionKey" asp-route-rowKey="@c.RowKey"><i class="bi bi-eye"></i></a>
+                        <a class="btn btn-sm btn-abc-outline" asp-action="Edit" asp-route-partitionKey="@c.PartitionKey" asp-route-rowKey="@c.RowKey"><i class="bi bi-pencil"></i></a>
+                        <a class="btn btn-sm btn-abc-danger" asp-action="Delete" asp-route-partitionKey="@c.PartitionKey" asp-route-rowKey="@c.RowKey"><i class="bi bi-trash"></i></a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

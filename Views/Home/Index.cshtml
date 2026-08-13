@@ -1,0 +1,78 @@
+﻿@model ABCRetail.Controllers.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-eyebrow">Welcome back</div>
+<h1 class="page-title display-6">The ABCRETAIL Control Room</h1>
+<p class="page-subtitle">A single home for customer profiles, product inventory, media, order processing and log files — all backed by Azure Storage.</p>
+
+<div class="row g-4">
+    <div class="col-6 col-md-4 col-lg">
+        <a href="@Url.Action("Index", "Customer")" class="text-decoration-none">
+            <div class="service-tile">
+                <i class="bi bi-people service-icon"></i>
+                <div class="service-count">@Model.CustomerCount</div>
+                <div class="service-label">Customer Profiles</div>
+                <div class="text-muted small mt-1">Azure Table Storage</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg">
+        <a href="@Url.Action("Index", "Product")" class="text-decoration-none">
+            <div class="service-tile">
+                <i class="bi bi-box-seam service-icon"></i>
+                <div class="service-count">@Model.ProductCount</div>
+                <div class="service-label">Products</div>
+                <div class="text-muted small mt-1">Azure Table Storage</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg">
+        <a href="@Url.Action("Index", "Media")" class="text-decoration-none">
+            <div class="service-tile">
+                <i class="bi bi-images service-icon"></i>
+                <div class="service-count">@Model.MediaCount</div>
+                <div class="service-label">Media Files</div>
+                <div class="text-muted small mt-1">Azure Blob Storage</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg">
+        <a href="@Url.Action("Index", "Order")" class="text-decoration-none">
+            <div class="service-tile">
+                <i class="bi bi-arrow-left-right service-icon"></i>
+                <div class="service-count">@Model.QueueMessageCount</div>
+                <div class="service-label">Queued Orders</div>
+                <div class="text-muted small mt-1">Azure Queue Storage</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg">
+        <a href="@Url.Action("Index", "FileStorage")" class="text-decoration-none">
+            <div class="service-tile">
+                <i class="bi bi-folder2-open service-icon"></i>
+                <div class="service-count">@Model.FileCount</div>
+                <div class="service-label">Log Files</div>
+                <div class="text-muted small mt-1">Azure Files</div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="abc-divider mt-5 mb-4"><span>Quick actions</span></div>
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <a asp-controller="Customer" asp-action="Create" class="btn btn-abc-primary w-100 py-2"><i class="bi bi-person-plus me-1"></i> New Customer</a>
+    </div>
+    <div class="col-md-3">
+        <a asp-controller="Product" asp-action="Create" class="btn btn-abc-primary w-100 py-2"><i class="bi bi-plus-circle me-1"></i> New Product</a>
+    </div>
+    <div class="col-md-3">
+        <a asp-controller="Media" asp-action="Index" class="btn btn-abc-outline w-100 py-2"><i class="bi bi-cloud-upload me-1"></i> Upload Media</a>
+    </div>
+    <div class="col-md-3">
+        <a asp-controller="Order" asp-action="Create" class="btn btn-abc-outline w-100 py-2"><i class="bi bi-send me-1"></i> Queue Order</a>
+    </div>
+</div>

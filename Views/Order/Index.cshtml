@@ -1,0 +1,59 @@
+@model IEnumerable<OrderMessage>
+@{
+    ViewData["Title"] = "Orders Queue";
+}
+
+<div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-1">
+    <div>
+        <div class="page-eyebrow">Azure Queue Storage</div>
+        <h1 class="page-title">Order &amp; Inventory Processing</h1>
+        <p class="page-subtitle mb-0">Transactions queued on "order-processing", e.g. uploading an image, processing an order.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <form asp-action="ProcessNext" method="post">
+            <button type="submit" class="btn btn-abc-outline"><i class="bi bi-play-circle me-1"></i> Process Next</button>
+        </form>
+        <a asp-action="Create" class="btn btn-abc-primary"><i class="bi bi-send me-1"></i> Queue Transaction</a>
+    </div>
+</div>
+
+<div class="abc-divider"></div>
+
+@if (!Model.Any())
+{
+    <div class="abc-empty">
+        <i class="bi bi-arrow-left-right"></i>
+        <p class="mb-3">The queue is empty.</p>
+        <a asp-action="Create" class="btn btn-abc-primary">Queue a Transaction</a>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table abc-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Product</th>
+                    <th>Image / Reference</th>
+                    <th>Qty</th>
+                    <th>Status</th>
+                    <th>Queued At</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var m in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@m.OrderId</td>
+                    <td>@m.ProductName</td>
+                    <td>@m.ImageName</td>
+                    <td>@m.Quantity</td>
+                    <td><span class="badge badge-status bg-warning-subtle text-dark">@m.Status</span></td>
+                    <td>@m.CreatedOn.ToLocalTime().ToString("dd MMM yyyy, HH:mm")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

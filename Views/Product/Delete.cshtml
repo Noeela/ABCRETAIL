@@ -1,0 +1,26 @@
+@model Product
+@{
+    ViewData["Title"] = "Delete Product";
+}
+
+<div class="page-eyebrow text-danger">Confirm deletion</div>
+<h1 class="page-title">Delete @Model.Name?</h1>
+<p class="page-subtitle">This permanently removes the product record (and its image, if any). This cannot be undone.</p>
+
+<div class="abc-card" style="max-width:640px;">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4 text-muted">Category</dt>
+            <dd class="col-sm-8">@Model.Category</dd>
+            <dt class="col-sm-4 text-muted">Price</dt>
+            <dd class="col-sm-8">R @Model.Price.ToString("N2")</dd>
+        </dl>
+    </div>
+</div>
+
+<form asp-action="Delete" method="post" class="mt-3">
+    <input type="hidden" asp-for="PartitionKey" />
+    <input type="hidden" asp-for="RowKey" />
+    <button type="submit" class="btn btn-abc-danger"><i class="bi bi-trash me-1"></i> Yes, Delete</button>
+    <a asp-action="Index" class="btn btn-link text-decoration-none">Cancel</a>
+</form>
